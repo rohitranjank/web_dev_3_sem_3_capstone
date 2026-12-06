@@ -102,3 +102,38 @@ button.chip:hover { border-color: var(--brand); color: var(--brand); }
   .booking-item { flex-direction: column; }
   .booking-item__side { flex-direction: row; align-items: center; flex-wrap: wrap; }
 }
+
+/* ===== Wallet & payment ===== */
+.navbar__links a.wallet-chip:not(.btn) { background: var(--brand-soft); color: var(--brand); padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.88rem; }
+.text-danger { color: var(--danger); }
+.back-link { display: inline-block; margin-top: 0.8rem; font-weight: 600; }
+
+.checkout-page, .wallet-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+.pay-card { padding: 1.4rem; }
+.pay-card h2 { font-size: 1.15rem; margin-bottom: 0.8rem; }
+.pay-lines { margin: 1rem 0 0; display: grid; gap: 0.6rem; }
+.pay-lines div { display: flex; justify-content: space-between; gap: 1rem; }
+.pay-lines dt { color: var(--muted); }
+.pay-lines dd { margin: 0; font-weight: 600; text-align: right; }
+.pay-total { border-top: 1px dashed var(--border); padding-top: 0.7rem; font-size: 1.1rem; }
+.pay-total dt { color: var(--ink); font-weight: 700; }
+.wallet-line { display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid var(--border); margin-bottom: 0.2rem; }
+.wallet-line:last-of-type { margin-bottom: 1rem; }
+
+.wallet-card { background: linear-gradient(135deg, var(--brand), #f0647a); color: #fff; border-radius: var(--radius); padding: 1.6rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); }
+.wallet-card p { margin: 0; opacity: 0.9; font-weight: 600; }
+.wallet-card strong { font-size: 2.2rem; letter-spacing: -0.5px; }
+.quick { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+.note { margin: 0.8rem 0 0; }
+.continue { margin-top: 0.8rem; }
+
+.txn-list { list-style: none; margin: 0; padding: 0; max-height: 520px; overflow-y: auto; }
+.txn-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--border); }
+.txn-list li:last-child { border-bottom: 0; }
+.txn-list p { margin: 0; }
+.txn-credit { color: var(--ok); font-weight: 700; white-space: nowrap; }
+.txn-debit { color: var(--danger); font-weight: 700; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .checkout-page, .wallet-layout { grid-template-columns: 1fr; }
+}

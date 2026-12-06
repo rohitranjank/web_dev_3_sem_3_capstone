@@ -5,6 +5,8 @@ import AdminLayout from './layouts/AdminLayout';
 import Home from './pages/Home';
 import EventDetails from './pages/EventDetails';
 import MyBookings from './pages/MyBookings';
+import Wallet from './pages/Wallet';
+import Checkout from './pages/Checkout';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/admin/Dashboard';
@@ -21,6 +23,8 @@ export default function App() {
         <Route path="/events/:id" element={<EventDetails />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/wallet" element={<ProtectedRoute role="user"><Wallet /></ProtectedRoute>} />
+        <Route path="/checkout/:id" element={<ProtectedRoute role="user"><Checkout /></ProtectedRoute>} />
         <Route path="/my-bookings" element={<ProtectedRoute role="user"><MyBookings /></ProtectedRoute>} />
       </Route>
 

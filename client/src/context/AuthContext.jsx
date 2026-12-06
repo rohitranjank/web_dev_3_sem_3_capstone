@@ -25,10 +25,11 @@ export function AuthProvider({ children }) {
 
   const login = async (email, password) => saveSession((await api.post('/auth/login', { email, password })).data);
   const register = async (name, email, password) => saveSession((await api.post('/auth/register', { name, email, password })).data);
+  const setWallet = (balance) => setUser((u) => (u ? { ...u, walletBalance: balance } : u));
   const logout = () => {
     localStorage.removeItem('token');
     setUser(null);
   };
 
-  return <AuthContext.Provider value={{ user, loading, login, register, logout }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, loading, login, register, logout, setWallet }}>{children}</AuthContext.Provider>;
 }

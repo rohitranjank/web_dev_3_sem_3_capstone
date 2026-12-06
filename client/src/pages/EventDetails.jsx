@@ -12,7 +12,6 @@ export default function EventDetails() {
   const [selected, setSelected] = useState([]);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
-  const [booking, setBooking] = useState(false);
 
   const load = () =>
     api.get(`/events/${id}`)
@@ -29,20 +28,11 @@ export default function EventDetails() {
     setSelected([...selected, seat]);
   };
 
-  const handleBook = async () => {
+  // Seats are chosen here; payment happens on the checkout page
+  const handleBook = () => {
     if (!user) return navigate('/login', { state: { from: `/events/${id}` } });
     if (selected.length === 0) return setError('Select at least one seat');
-    setBooking(true);
-    try {
-      await api.post('/bookings', { eventId: id, seats: selected });
-      navigate('/my-bookings', { state: { success: 'Booking confirmed! Your seats are reserved.' } });
-    } catch (err) {
-      setError(getError(err));
-      setSelected([]);
-      load(); // refresh the seat map
-    } finally {
-      setBooking(false);
-    }
+    navigate(`/checkout/${id}`, { state: { seats: selected } });
   };
 
   if (loading) return <div className="page-loader">Loading...</div>;
@@ -109,8 +99,8 @@ export default function EventDetails() {
                 <p className="muted">{selected.length ? `Seats: ${selected.join(', ')}` : 'No seats selected'}</p>
                 <strong className="checkout__total">{money(total)}</strong>
               </div>
-              <button className="btn btn--primary" disabled={booking || user?.role === 'admin'} onClick={handleBook}>
-                {booking ? 'Booking...' : user ? 'Confirm booking' : 'Login to book'}
+              <button className="btn btn--primary" disabled={user?.role === 'admin'} onClick={handleBook}>
+                {user ? 'Proceed to payment' : 'Login to book'}
               </button>
             </div>
           </>

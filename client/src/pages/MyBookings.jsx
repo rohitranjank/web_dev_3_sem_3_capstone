@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import api from '../api';
+import { useAuth } from '../context/AuthContext';
 import { formatDate, getError, money } from '../utils';
 
 export default function MyBookings() {
   const location = useLocation();
+  const { setWallet } = useAuth();
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -21,8 +23,9 @@ export default function MyBookings() {
   const cancel = async (id) => {
     if (!window.confirm('Cancel this booking? Your seats will be released.')) return;
     try {
-      await api.put(`/bookings/${id}/cancel`);
-      setSuccess('Booking cancelled.');
+      const { data } = await api.put(`/bookings/${id}/cancel`);
+      setWallet(data.walletBalance);
+      setSuccess(`Booking cancelled. ${money(data.refunded)} has been refunded to your wallet.`);
       setError('');
       load();
     } catch (err) {

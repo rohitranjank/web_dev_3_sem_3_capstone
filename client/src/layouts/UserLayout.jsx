@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { money } from '../utils';
 
 export default function UserLayout() {
   const { user, logout } = useAuth();
@@ -25,6 +26,7 @@ export default function UserLayout() {
           <nav className={`navbar__links ${open ? 'is-open' : ''}`}>
             <NavLink to="/" end onClick={close}>Explore</NavLink>
             {user?.role === 'user' && <NavLink to="/my-bookings" onClick={close}>My Bookings</NavLink>}
+            {user?.role === 'user' && <NavLink to="/wallet" className="wallet-chip" onClick={close}>Wallet {money(user.walletBalance)}</NavLink>}
             {user?.role === 'admin' && <NavLink to="/admin" onClick={close}>Admin Panel</NavLink>}
             {user ? (
               <>
