@@ -22,12 +22,12 @@ const at = (days, hour) => { const d = new Date(Date.now() + days * day); d.setH
   if ((await Event.countDocuments()) === 0) {
     const img = (s) => `https://picsum.photos/seed/${s}/800/500`;
     await Event.insertMany([
-      { title: 'Galaxy Wars: Final Chapter', category: 'Movie', city: 'Delhi', venue: 'PVR Select City Walk', date: at(3, 19), price: 350, totalSeats: 60, image: img('galaxy'), description: 'The epic space saga reaches its thrilling conclusion on the big screen.' },
-      { title: 'Arijit Live in Concert', category: 'Concert', city: 'Mumbai', venue: 'Jio World Garden', date: at(10, 20), price: 1800, totalSeats: 120, image: img('concert'), description: 'An unforgettable night of chart-topping hits performed live.' },
-      { title: 'India vs Australia T20', category: 'Sports', city: 'Bengaluru', venue: 'M. Chinnaswamy Stadium', date: at(14, 19), price: 1200, totalSeats: 200, image: img('cricket'), description: 'Watch the high-voltage T20 clash live from the stands.' },
-      { title: 'Stand-up Night with Zakir', category: 'Comedy', city: 'Delhi', venue: 'Siri Fort Auditorium', date: at(6, 20), price: 799, totalSeats: 80, image: img('standup'), description: 'A hilarious evening of observational stand-up comedy.' },
-      { title: 'The Lion King - Musical', category: 'Theatre', city: 'Mumbai', venue: 'NCPA Jamshed Bhabha Theatre', date: at(8, 18), price: 1500, totalSeats: 100, image: img('theatre'), description: 'A spectacular stage adaptation with live music and vibrant costumes.' },
-      { title: 'Full Stack Web Dev Workshop', category: 'Workshop', city: 'Bengaluru', venue: 'Tech Hub Co-working', date: at(5, 10), price: 499, totalSeats: 40, image: img('workshop'), description: 'A hands-on one-day workshop building a MERN application from scratch.' },
+      { title: 'Avengers: Secret Wars', category: 'Movie', city: 'Delhi', venue: 'PVR Select City Walk', date: at(12, 18), price: 400, totalSeats: 100, image: img('avengers-secret-wars'), description: 'Earths mightiest heroes unite for an epic battle to save the multiverse.' },
+      { title: 'Spider-Man: Beyond the Spider-Verse', category: 'Movie', city: 'Mumbai', venue: 'INOX R-City Mall', date: at(15, 19), price: 350, totalSeats: 90, image: img('spiderman-spiderverse'), description: 'Join Miles Morales on another thrilling adventure across the multiverse.' },
+      { title: 'The Batman: Dark Knight Returns', category: 'Movie', city: 'Bengaluru', venue: 'PVR Orion Mall', date: at(18, 20), price: 300, totalSeats: 80, image: img('batman-dark-knight'), description: 'Gotham needs its protector as a new threat emerges in the city.' },
+      { title: 'Jurassic World: Rebirth', category: 'Movie', city: 'Delhi', venue: 'Cinepolis Pacific Mall', date: at(20, 17), price: 350, totalSeats: 100, image: img('jurassic-world'), description: 'Experience a thrilling adventure in a world ruled by dinosaurs.' },
+      { title: 'The Fantastic Four', category: 'Movie', city: 'Mumbai', venue: 'PVR Phoenix Mall', date: at(22, 19), price: 400, totalSeats: 120, image: img('fantastic-four'), description: 'Four extraordinary heroes come together to protect their world.' },
+      { title: 'Interstellar: Re-Release', category: 'Movie', city: 'Bengaluru', venue: 'INOX Garuda Mall', date: at(25, 18), price: 250, totalSeats: 75, image: img('interstellar-rerelease'), description: 'Experience an unforgettable journey through space and time.' }
     ].map((e) => ({ ...e, createdBy: admin._id })));
     console.log('Sample events added');
   }
