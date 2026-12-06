@@ -6,7 +6,22 @@ const { notFound, errorHandler } = require('./middleware/error');
 
 const app = express();
 
-app.use(cors({ origin: (process.env.CLIENT_URL || 'http://localhost:5173').split(',') }));
+const allowedOrigins = (
+    process.env.CLIENT_URL || 'http://localhost:5173'
+)
+.split(',')
+.map(url => url.trim().replace(/\/$/, ''));
+
+app.use(cors({
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error(`CORS blocked for origin: ${origin}`));
+        }
+    },
+    credentials: true
+}));
 app.use(express.json());
 
 app.get('/', (req, res) => res.json({ message: 'BookMyShow API is running' }));
