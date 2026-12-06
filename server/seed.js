@@ -1,5 +1,8 @@
 // Creates the admin account and a few demo events.  Run: npm run seed
+require('dns').setServers(['8.8.8.8', '8.8.4.4']);
+
 require('dotenv').config();
+const express = require('express');
 const mongoose = require('mongoose');
 const User = require('./models/User');
 const Event = require('./models/Event');
