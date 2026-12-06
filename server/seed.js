@@ -1,4 +1,4 @@
-// Seed admin account and movie events
+// BookMyShow - Seed Admin and Demo Events
 
 require('dns').setServers(['8.8.8.8', '8.8.4.4']);
 
@@ -18,10 +18,11 @@ const at = (days, hour) => {
 
 (async () => {
   try {
+    // Connect MongoDB
     await mongoose.connect(process.env.MONGO_URI);
     console.log('MongoDB connected');
 
-    // Create admin account if it does not exist
+    // Create Admin
     let admin = await User.findOne({
       email: 'admin@bookmyshow.com'
     });
@@ -41,8 +42,10 @@ const at = (days, hour) => {
     await Event.deleteMany({});
     console.log('Old events deleted');
 
-    // Add new movie events
-    await Event.insertMany([
+    // Add 12 Demo Events
+    const events = [
+
+      // ================= MOVIES =================
 
       {
         title: 'Avengers: Endgame',
@@ -65,63 +68,150 @@ const at = (days, hour) => {
         price: 350,
         totalSeats: 90,
         image: 'https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5XjAskW.jpg',
-        description: 'Miles Morales travels across the multiverse and meets different Spider-Man versions.'
+        description: 'Miles Morales travels across the multiverse on an exciting adventure.'
       },
 
-      {
-        title: 'The Batman',
-        category: 'Movie',
-        city: 'Bengaluru',
-        venue: 'PVR Orion Mall',
-        date: at(7, 20),
-        price: 300,
-        totalSeats: 80,
-        image: 'https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg',
-        description: 'Batman investigates corruption and faces a mysterious criminal in Gotham City.'
-      },
+      // ================= CONCERTS =================
 
       {
-        title: 'Jurassic World',
-        category: 'Movie',
-        city: 'Delhi',
-        venue: 'Cinepolis Pacific Mall',
-        date: at(9, 17),
-        price: 350,
-        totalSeats: 100,
-        image: 'https://image.tmdb.org/t/p/w500/kAVRgw7GgK1CfYEJq8ME6EvRIgU.jpg',
-        description: 'Experience an exciting dinosaur adventure at Jurassic World.'
-      },
-
-      {
-        title: 'Interstellar',
-        category: 'Movie',
+        title: 'Arijit Singh Live Concert',
+        category: 'Concert',
         city: 'Mumbai',
-        venue: 'PVR Phoenix Mall',
-        date: at(11, 19),
-        price: 400,
-        totalSeats: 120,
-        image: 'https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6M.jpg',
-        description: 'A team of explorers travels beyond this galaxy to discover a future for humanity.'
+        venue: 'Jio World Garden',
+        date: at(7, 20),
+        price: 1800,
+        totalSeats: 190,
+        image: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800',
+        description: 'Enjoy an unforgettable musical evening with live performances.'
       },
 
       {
-        title: 'Inception',
-        category: 'Movie',
+        title: 'Rock Music Festival',
+        category: 'Concert',
+        city: 'Delhi',
+        venue: 'Jawaharlal Nehru Stadium',
+        date: at(10, 19),
+        price: 1200,
+        totalSeats: 250,
+        image: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=800',
+        description: 'Experience an energetic night of live rock music and entertainment.'
+      },
+
+      // ================= SPORTS =================
+
+      {
+        title: 'India vs Australia T20',
+        category: 'Sports',
         city: 'Bengaluru',
-        venue: 'INOX Garuda Mall',
-        date: at(13, 18),
-        price: 250,
-        totalSeats: 75,
-        image: 'https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg',
-        description: 'A skilled thief enters peoples dreams to perform an impossible mission.'
+        venue: 'M. Chinnaswamy Stadium',
+        date: at(12, 19),
+        price: 1200,
+        totalSeats: 200,
+        image: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800',
+        description: 'Enjoy an exciting cricket match between two international teams.'
+      },
+
+      {
+        title: 'Football Championship',
+        category: 'Sports',
+        city: 'Delhi',
+        venue: 'Jawaharlal Nehru Stadium',
+        date: at(14, 18),
+        price: 900,
+        totalSeats: 250,
+        image: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=800',
+        description: 'Watch an exciting football championship live from the stadium.'
+      },
+
+      // ================= COMEDY =================
+
+      {
+        title: 'Stand-up Night with Zakir',
+        category: 'Comedy',
+        city: 'Delhi',
+        venue: 'Siri Fort Auditorium',
+        date: at(16, 20),
+        price: 799,
+        totalSeats: 80,
+        image: 'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?w=800',
+        description: 'Enjoy a hilarious evening filled with comedy and entertainment.'
+      },
+
+      {
+        title: 'Comedy Night Special',
+        category: 'Comedy',
+        city: 'Mumbai',
+        venue: 'The Comedy Club',
+        date: at(18, 19),
+        price: 599,
+        totalSeats: 100,
+        image: 'https://images.unsplash.com/photo-1527224857830-43a7acc85260?w=800',
+        description: 'A fun-filled comedy night featuring entertaining stand-up performances.'
+      },
+
+      // ================= THEATRE =================
+
+      {
+        title: 'The Lion King Musical',
+        category: 'Theatre',
+        city: 'Mumbai',
+        venue: 'NCPA Jamshed Bhabha Theatre',
+        date: at(20, 18),
+        price: 1500,
+        totalSeats: 100,
+        image: 'https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=800',
+        description: 'Experience a spectacular musical theatre performance.'
+      },
+
+      {
+        title: 'The Grand Stage Play',
+        category: 'Theatre',
+        city: 'Delhi',
+        venue: 'Kamani Auditorium',
+        date: at(22, 19),
+        price: 1000,
+        totalSeats: 90,
+        image: 'https://images.unsplash.com/photo-1503095396549-807759245b35?w=800',
+        description: 'Enjoy an engaging stage drama with talented performers.'
+      },
+
+      // ================= WORKSHOPS =================
+
+      {
+        title: 'Full Stack Web Dev Workshop',
+        category: 'Workshop',
+        city: 'Bengaluru',
+        venue: 'Tech Hub Co-working',
+        date: at(24, 10),
+        price: 499,
+        totalSeats: 40,
+        image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800',
+        description: 'Learn to build modern full-stack web applications using MERN.'
+      },
+
+      {
+        title: 'AI and Machine Learning Workshop',
+        category: 'Workshop',
+        city: 'Delhi',
+        venue: 'Innovation Technology Centre',
+        date: at(26, 11),
+        price: 699,
+        totalSeats: 50,
+        image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800',
+        description: 'Explore artificial intelligence and machine learning through practical sessions.'
       }
 
-    ].map((event) => ({
-      ...event,
-      createdBy: admin._id
-    })));
+    ];
 
-    console.log('6 movie events added successfully');
+    // Attach admin ID to all events
+    await Event.insertMany(
+      events.map(event => ({
+        ...event,
+        createdBy: admin._id
+      }))
+    );
+
+    console.log('12 events added successfully');
 
     await mongoose.disconnect();
 
