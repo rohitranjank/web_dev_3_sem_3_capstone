@@ -19,3 +19,5 @@ export const toLocalInput = (d) => {
 };
 
 export const getError = (e) => e.response?.data?.message || 'Something went wrong. Please try again.';
+
+export const UPI_RE = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z][a-zA-Z0-9]{1,63}$/;

@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import api from '../api';
 import { useAuth } from '../context/AuthContext';
-import { formatDate, getError, money } from '../utils';
+import { UPI_RE, formatDate, getError, money } from '../utils';
 
 const QUICK = [500, 1000, 2000, 5000];
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export default function Wallet() {
   const { state } = useLocation();
@@ -12,10 +13,11 @@ export default function Wallet() {
   const [balance, setBalance] = useState(0);
   const [transactions, setTransactions] = useState([]);
   const [amount, setAmount] = useState(state?.suggested ? String(Math.ceil(state.suggested)) : '');
+  const [upiId, setUpiId] = useState('');
   const [loading, setLoading] = useState(true);
-  const [adding, setAdding] = useState(false);
+  const [phase, setPhase] = useState('idle'); // idle | processing | success
+  const [paid, setPaid] = useState(0);
   const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
 
   const load = () =>
     api.get('/wallet')
@@ -27,19 +29,25 @@ export default function Wallet() {
 
   const handleAdd = async (e) => {
     e.preventDefault();
+    setError('');
     const value = Number(amount);
     if (!Number.isInteger(value) || value < 10 || value > 50000) return setError('Enter a whole amount between ₹10 and ₹50,000');
-    setAdding(true);
-    setError('');
+    if (!UPI_RE.test(upiId.trim())) return setError('Enter a valid UPI ID, for example name@okhdfcbank');
+
+    setPhase('processing'); // loading window opens
     try {
-      await api.post('/wallet/add', { amount: value });
-      setSuccess(`${money(value)} added to your wallet.`);
+      // keep the loading window visible for at least 2.5s so the payment feels real
+      await Promise.all([api.post('/wallet/add', { amount: value, upiId: upiId.trim() }), sleep(2500)]);
+      setPaid(value);
+      setPhase('success');
+      await sleep(1500);
       setAmount('');
+      setUpiId('');
       load();
     } catch (err) {
       setError(getError(err));
     } finally {
-      setAdding(false);
+      setPhase('idle');
     }
   };
 
@@ -54,17 +62,19 @@ export default function Wallet() {
           </div>
 
           <form className="card pay-card" onSubmit={handleAdd} noValidate>
-            <h2>Add money</h2>
+            <h2>Add money using UPI</h2>
             {error && <div className="alert alert--error">{error}</div>}
-            {success && <div className="alert alert--success">{success}</div>}
             <label>Amount (₹)
               <input type="number" min="10" max="50000" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="Enter amount" />
             </label>
             <div className="quick">
               {QUICK.map((q) => <button type="button" key={q} className="chip" onClick={() => setAmount(String(q))}>+{money(q)}</button>)}
             </div>
-            <button className="btn btn--primary btn--block" disabled={adding}>{adding ? 'Adding...' : 'Add to wallet'}</button>
-            <p className="muted center note">Demo wallet: no real payment is charged.</p>
+            <label>Your UPI ID
+              <input value={upiId} onChange={(e) => setUpiId(e.target.value)} placeholder="name@okhdfcbank" autoCapitalize="none" autoCorrect="off" />
+            </label>
+            <button className="btn btn--primary btn--block">Add {amount ? money(amount) : 'money'}</button>
+            <p className="muted center note">Simulated payment for this project. No real money is charged.</p>
             {state?.from && (
               <Link to={state.from} state={{ seats: state.seats }} className="btn btn--outline btn--block continue">Continue to payment</Link>
             )}
@@ -90,6 +100,27 @@ export default function Wallet() {
           )}
         </div>
       </div>
+
+      {phase !== 'idle' && (
+        <div className="modal" role="dialog" aria-modal="true" aria-live="polite">
+          <div className="modal__box">
+            {phase === 'processing' ? (
+              <>
+                <div className="spinner" />
+                <h3>Processing payment</h3>
+                <p className="muted">Requesting {money(amount)} from {upiId.trim()}</p>
+                <p className="muted">Please do not close or refresh this window.</p>
+              </>
+            ) : (
+              <>
+                <div className="tick">✓</div>
+                <h3>Payment successful</h3>
+                <p className="muted">{money(paid)} added to your wallet.</p>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
