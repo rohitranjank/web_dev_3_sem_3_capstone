@@ -28,6 +28,7 @@ app.get('/', (req, res) => res.json({ message: 'BookMyShow API is running' }));
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/events', require('./routes/eventRoutes'));
 app.use('/api/bookings', require('./routes/bookingRoutes'));
+app.use('/api/wallet', require('./routes/walletRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
 
 app.use(notFound);
